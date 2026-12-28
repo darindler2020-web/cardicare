@@ -1,0 +1,468 @@
+<!doctype html><html lang="en" data-light="aurora"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardio Care Mode</title>
+<meta name="claude:search" content="Website introducing Cardio Care Mode, a prototype health-monitoring system with a wrist node, bag node and phone app. It has a scroll-driven 3D scene of the three devices with a glowing orbit ring, a how-it-works journey, on-device AI, privacy, an example report and FAQ, in black and blue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&family=Bodoni+Moda:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#000000;--blue:#0a1a4a;--teal:#2f6bff;--mint:#6fa8ff;--amber:#F2B557;--ink:#F6F1E8;--soft:#BCCBD0;--line:#6fa8ff33;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--navy);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}h2{font-size:clamp(1.9rem,4vw,3rem);max-width:18em}h3{font-size:1.35rem}
+a{color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.w{width:min(1120px,100% - 40px);margin:auto}section{padding:88px 0;scroll-margin-top:60px}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:9;padding:12px 0}header.s{background:#000000e6;backdrop-filter:blur(10px)}
+header .w,.brand,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header .w{justify-content:space-between}
+.brand{font-weight:700;gap:9px}nav a{color:var(--ink);text-decoration:none;padding:4px 6px}
+.btn{display:inline-block;padding:11px 20px;border-radius:99px;background:var(--teal);color:var(--navy);font-weight:700;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:22px;padding:26px;background:#0a1a4a66;box-shadow:0 18px 40px #0004}
+.small,figcaption{font-size:.9rem;color:var(--soft)}
+.stage{--p:0;position:relative;height:490px;margin:0}
+.wire{position:absolute;left:107px;top:75px;height:320px;width:2px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.lay{position:absolute;left:0;right:0;height:150px;display:flex;align-items:center}
+.l1{top:calc(var(--p)*55px)}.l2{top:160px}.l3{top:calc(320px - var(--p)*55px)}
+.lay p{margin:0;flex:1;line-height:1.4;color:var(--soft)}.lay b{display:block;color:var(--ink);font-size:1.1rem}
+.plate{flex:none;position:relative;width:150px;height:150px;margin:0 32px;border:1px solid var(--teal);border-radius:28px;background:linear-gradient(135deg,#13286bee,#050b1fee);box-shadow:16px 16px 30px #0007;transform:rotateX(60deg) rotateZ(45deg);transform-style:preserve-3d}
+.d{position:absolute;transform:translateZ(22px);border:2px solid var(--mint);background:var(--navy);box-shadow:8px 8px 14px #0008}
+.watch{left:53px;top:8px;width:44px;height:132px;border-radius:22px}.bag{left:30px;top:34px;width:90px;height:80px;border-radius:18px;background:var(--blue)}.phone{left:42px;top:14px;width:66px;height:120px;border-radius:14px}
+.watch::after{content:"";position:absolute;inset:40px 5px;border-radius:8px;background:var(--teal)}
+.mv .wire::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:#fff;animation:go 4s linear infinite}
+@keyframes go{from{top:0}to{top:100%}}
+.ico{font-size:2rem;color:var(--mint);transition:.6s}.mv .step:not(.on) .ico{opacity:.35;filter:grayscale(1)}
+.steps{position:relative}.steps::before{content:"";position:absolute;top:-18px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--mint))}
+.render{height:170px;display:grid;place-items:center;margin-bottom:18px}
+.r{border:3px solid var(--teal);background:var(--navy);display:grid;place-content:center;text-align:center;font-size:.75rem;line-height:1.5;box-shadow:10px 12px 24px #0007}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}.tags li,.tag{border:1px solid var(--line);border-radius:99px;padding:2px 11px;font-size:.85rem}
+.ok{color:var(--mint)}.warn{color:var(--amber)}.user{color:#B8D4FF}
+.line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0}
+.bub{padding:12px 16px;border-radius:18px;background:var(--blue);margin:12px 0}.me{margin-left:18%;background:#2f6bff33}.glow{box-shadow:0 0 70px #2f6bff30}
+.tog{width:76px;height:40px;border-radius:99px;border:2px solid var(--teal);margin:20px auto;position:relative}.tog::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--mint);top:4px;left:5px}
+.xl{margin-top:16px;display:flex;gap:16px;align-items:center}.xl span{font-size:2rem;transition:.5s}.xl:hover span:last-of-type{color:var(--mint);transform:scale(1.25)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+footer{border-top:1px solid var(--line);padding:40px 0}
+@media(max-width:760px){.two,.three{grid-template-columns:1fr}section{padding:56px 0}header{position:static}.me{margin-left:8%}
+.stage{height:auto}.wire{display:none}.lay{position:static;height:auto;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}.plate{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.on3d body{overflow-x:clip}
+#c3{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transition:opacity .6s}
+.on3d main>section:first-child{position:relative;min-height:90vh;align-items:end;touch-action:pan-y;cursor:grab}
+.on3d main>section:first-child::before{content:"Cardio Care Mode";position:absolute;top:30px;left:50%;transform:translateX(-50%);width:100vw;text-align:center;text-transform:uppercase;font:500 13.5vw/1 "Bodoni Moda",serif;color:var(--mint);opacity:.25;z-index:-2}
+.on3d .stage{visibility:hidden}.on3d .render{display:none}
+.on3d #parts{touch-action:pan-y}.on3d #parts .three{grid-template-columns:minmax(0,420px)}
+.on3d #parts article{margin:18vh 0;background:#000000e0}
+#pause{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;padding:8px 14px;border-radius:99px;border:1px solid var(--teal);background:var(--navy);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+@media(max-width:760px){.on3d main>section:first-child{padding-top:48vh!important;align-content:end}.on3d .stage{display:none}.on3d main>section:first-child::before{top:80px}.on3d #parts article{margin:45vh 0 0}}
+.stage p,.stage figcaption{display:none}.r{font-size:0!important}
+.btn{color:#fff;box-shadow:0 0 24px #2f6bff88;transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 0 44px #2f6bff}.btn.o{box-shadow:none}
+h1,h2{background:linear-gradient(100deg,#fff 30%,#6fa8ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.card{background:linear-gradient(145deg,#0a1a4acc,#000d);transition:transform .35s,border-color .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 0 44px #2f6bff55}
+.credit{color:var(--mint);font-weight:700}#bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--teal);box-shadow:0 0 12px var(--teal);transform:scaleX(0);transform-origin:left;z-index:11}
+@keyframes up{from{opacity:0;translate:0 36px}}
+.an .rv{opacity:0}.an .rv.in{opacity:1;animation:up .8s both}.an h1{animation:up 1s both}.an h1~p{animation:up 1s .25s both}details[open] p{animation:up .4s both}
+.card{background:linear-gradient(145deg,#ffffff17,#2f6bff12);border-color:#ffffff2b;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.on3d #parts article{background:#0a1a4a73}
+body::after{content:"";position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(40% 35% at 20% 30%,#2f6bff30,transparent),radial-gradient(35% 40% at 80% 70%,#1a37a040,transparent)}
+.on3d.an body::after{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}.still body::after{animation-play-state:paused!important}
+#send{display:none}.on3d #send{display:inline-block;font:inherit;font-weight:700;cursor:pointer}
+.contact{text-align:center;margin-bottom:34px;border-color:var(--mint);box-shadow:0 0 60px #2f6bff66}.contact h2{margin-inline:auto}.contact a{overflow-wrap:anywhere}
+body{overflow-x:clip}#how,#ai,#privacy,#reports,#faq{position:relative}
+#how::before,#ai::before,#privacy::before,#reports::before,#faq::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;translate:-50%;z-index:-2;pointer-events:none}
+#how::before{background:radial-gradient(38% 46% at 12% 48%,#2f6bff45,transparent),radial-gradient(30% 40% at 62% 58%,#00c2ff26,transparent),radial-gradient(34% 44% at 90% 46%,#3a22d93d,transparent)}
+#ai::before{background:radial-gradient(42% 40% at 82% 32%,#2f6bff4d,transparent),radial-gradient(36% 34% at 64% 64%,#5b3cff30,transparent),radial-gradient(30% 36% at 8% 62%,#00a8ff26,transparent)}
+#privacy::before{background:radial-gradient(55% 48% at 50% 50%,#1a37a066,transparent),radial-gradient(24% 40% at 24% 50%,#00c2ff24,transparent)}
+#reports::before{background:radial-gradient(34% 45% at 18% 52%,#3a22d945,transparent),radial-gradient(40% 40% at 78% 58%,#2f6bff38,transparent)}
+#faq::before{background:radial-gradient(48% 46% at 72% 52%,#2f6bff33,transparent),radial-gradient(30% 44% at 20% 50%,#00a8ff21,transparent)}
+h1{font-size:clamp(2.441rem,6vw,4.768rem);letter-spacing:-.02em}h2{font-size:clamp(1.953rem,4vw,3.052rem);letter-spacing:-.015em}h3{font-size:1.25rem}.small,figcaption{font-size:.875rem}
+h1,h2{filter:drop-shadow(0 10px 22px #2f6bff59)}section{padding:96px 0}
+.card{padding:32px;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -40px 70px #2f6bff17,0 6px 14px #0009,0 34px 60px -18px #000,0 40px 90px -35px #2f6bff80}
+.card:hover{box-shadow:inset 0 1px 0 #ffffff45,inset 0 -40px 70px #2f6bff2b,0 10px 22px #0009,0 46px 80px -20px #000,0 0 50px #2f6bff66}
+.btn{background:linear-gradient(180deg,#5d8dff,#2f6bff 55%,#1d48c4);box-shadow:inset 0 1px 0 #ffffff73,0 4px 10px #000a,0 10px 26px #2f6bff73}
+.btn.o{background:#ffffff0d;box-shadow:inset 0 1px 0 #ffffff24,0 6px 16px #0008}header.s{box-shadow:0 14px 34px #000c}.bub{box-shadow:0 10px 24px #0009}
+.on3d main>section:first-child::before{filter:blur(2px)}
+@media(max-width:760px){section{padding:56px 0}.card{padding:22px}}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;cursor:pointer;background:radial-gradient(60% 50% at 50% 45%,#10256b,#000 75%);animation:bye .8s 3.2s forwards}@keyframes bye{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+#intro svg{width:120px;height:120px;filter:drop-shadow(0 0 24px #2f6bff)}#intro path{fill:none;stroke:#6fa8ff;stroke-width:1.6;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1.4s forwards}#intro path+path{stroke:#fff;stroke-width:2.4;animation-delay:.6s}@keyframes draw{to{stroke-dashoffset:0}}
+#intro .by{margin:0;font:700 clamp(2.8rem,11vw,7rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif}#intro i{display:inline-block;font-style:normal;text-shadow:0 0 30px #2f6bff;animation:up .7s both}#intro p{margin:0;animation:up .8s 1.4s both}#intro button{margin-top:18px;background:none;border:1px solid #6fa8ff66;color:var(--soft);border-radius:99px;padding:6px 16px;font:inherit;font-size:.875rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}.an:not(.ready) h1,.an:not(.ready) h1~p{animation-play-state:paused}
+body::after{background:radial-gradient(38% 34% at 18% 28%,#2f6bff66,transparent),radial-gradient(34% 40% at 82% 70%,#6b3cff45,transparent),radial-gradient(28% 30% at 66% 18%,#00c2ff33,transparent),radial-gradient(30% 28% at 34% 82%,#1a37a059,transparent)}
+html::after{content:"";position:fixed;inset:-100px;z-index:50;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+html.an::after{animation:grain .9s steps(5) infinite}html.still::after{animation-play-state:paused}@keyframes grain{20%{transform:translate(-40px,30px)}40%{transform:translate(30px,-50px)}60%{transform:translate(-60px,-20px)}80%{transform:translate(50px,40px)}}
+.on3d main>section:first-child::before{left:auto;right:calc(50% - 50vw);transform:none;width:54vw;font-size:8vw;top:5%}
+.row{gap:10px}.row .btn{padding:10px 16px;font-size:.95rem}.on3d #send{position:absolute;right:0;bottom:36px}
+.tags li{padding:0}.tags button{background:none;border:0;color:inherit;font:inherit;padding:4px 12px;border-radius:99px;cursor:pointer}.tags button[aria-pressed=true]{background:var(--teal);color:#fff}.hint{font-size:.875rem;color:var(--mint);min-height:3.3em;margin-bottom:0}
+.an .rv .bub:not(.me) span{opacity:0}.an .rv.in .bub:not(.me) span{animation:fade .25s forwards}@keyframes fade{to{opacity:1}}
+@media(max-width:760px){#privacy .two{grid-template-columns:1fr!important}header .w{gap:8px}header .btn{padding:7px 12px;font-size:.8rem}header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;font-size:.9rem;white-space:nowrap}.on3d main>section:first-child{padding-top:40vh!important}.on3d #send{position:static}.on3d main>section:first-child::before{right:auto;left:50%;transform:translateX(-50%);width:100vw;font-size:13.5vw;top:20px}#pause{padding:5px 10px;font-size:.72rem;opacity:.85}}
+.on3d #send{position:static;order:1}@media(max-width:760px){header nav{font-size:.8rem;gap:0}header nav a{padding:4px 6px}}
+</style><style id="studio-styles">
+.studio{position:relative;overflow:hidden;border:1px solid #6fa8ff55;border-radius:30px;padding:clamp(22px,4vw,44px);background:radial-gradient(ellipse at 95% 0%,#2547ad55,transparent 55%),linear-gradient(145deg,#0b1536,#02050f);box-shadow:0 22px 70px #0008}
+.studio .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 10px}
+.studio h2{max-width:none}.studio-controls,.studio-options,.sound-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studio-options{margin:18px 0}.studio button,.sound-panel button{font:inherit;color:var(--ink);cursor:pointer}
+.studio-option,.studio-action,.sound-panel button{border:1px solid #6fa8ff66;background:#101d40;border-radius:99px;padding:8px 15px}
+.studio-option[aria-pressed=true],.studio-action{background:#285bdd;border-color:#83acff;color:white}
+.trace{position:relative;overflow:hidden;border:1px solid #6fa8ff40;border-radius:18px;margin:20px 0;background:repeating-linear-gradient(0deg,transparent 0 23px,#6fa8ff17 24px 25px),repeating-linear-gradient(90deg,transparent 0 23px,#6fa8ff17 24px 25px),#030a1c}
+.trace svg{width:100%;height:110px;display:block}.trace path{fill:none;stroke:#82c5ff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 5px #2f6bff)}
+.trace.active::after{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:#b7e1ff;box-shadow:0 0 15px #6fa8ff;animation:scan 2s linear infinite;pointer-events:none}
+@keyframes scan{to{left:100%}}
+.demo-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0;margin:18px 0}
+.demo-nodes li{border:1px solid var(--line);border-radius:15px;padding:12px;color:var(--soft);background:#0004;transition:background .25s,border-color .25s}
+.demo-nodes li b,.demo-nodes li small{display:block}.demo-nodes li[data-state=active]{border-color:#a8d2ff;background:#2f6bff38;color:white;box-shadow:0 0 20px #2f6bff30}
+.demo-nodes li[data-state=done]{border-color:#6fa8ff88;color:var(--mint)}.demo-nodes li[data-state=paused]{border-color:var(--amber);color:var(--amber)}
+.studio-status{min-height:1.65em;color:var(--mint);margin:8px 0}.sound-panel{position:fixed;z-index:20;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.sound-panel summary{list-style:none;background:#071330f5;border:1px solid #6fa8ff88;border-radius:99px;padding:8px 14px;font-size:.88rem;box-shadow:0 5px 20px #0009}
+.sound-panel summary::-webkit-details-marker{display:none}.sound-box{position:absolute;bottom:calc(100% + 8px);left:0;width:min(290px,calc(100vw - 28px));border:1px solid #6fa8ff66;border-radius:18px;padding:16px;background:#071330fa;box-shadow:0 8px 35px #000a}
+.sound-box p{margin:0 0 10px}.sound-box input{accent-color:#6fa8ff;width:100%}.sound-box button[aria-pressed=true]{background:#285bdd}.sound-row{margin-top:8px}
+@media(max-width:520px){.demo-nodes{grid-template-columns:1fr}.demo-nodes li{padding:8px 12px}.trace svg{height:80px}}
+@media(prefers-reduced-motion:reduce){.trace.active::after{animation:none}}
+</style><style>#send{display:inline-block;font:inherit;font-weight:700;cursor:pointer}.studio button:disabled{opacity:.65;cursor:wait}</style><style id="cinematic-lighting">
+:root{--teal:#3974ff;--mint:#8bbaff;--line:#86b3ff38;--light-cyan:#5de7ff;--light-violet:#8964ff;--glass-shine:#d7e8ff}
+html[data-light=studio]{--light-cyan:#a7d6ff;--light-violet:#4779bf;--glass-shine:#e6f1ff}
+html[data-light=dim]{--light-cyan:#6fa8ff;--light-violet:#304879;--glass-shine:#b1c6e6}
+.light-atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-2;opacity:.75;transition:opacity .5s;isolation:isolate}
+.light-atmosphere i{position:absolute;display:block;filter:blur(35px);border-radius:50%;will-change:transform}
+.light-atmosphere i:nth-child(1){width:58vw;height:36vh;left:-20vw;top:8vh;background:radial-gradient(ellipse,#2865ff65,transparent 68%);animation:light-drift 17s ease-in-out infinite alternate}
+.light-atmosphere i:nth-child(2){width:60vw;height:45vh;right:-23vw;top:20vh;background:radial-gradient(ellipse,#7651ff59,transparent 65%);animation:light-drift 21s ease-in-out infinite alternate-reverse}
+.light-atmosphere i:nth-child(3){width:50vw;height:26vh;left:27vw;bottom:-12vh;background:radial-gradient(ellipse,#31cfff46,transparent 70%);animation:light-drift 14s ease-in-out infinite alternate}
+@keyframes light-drift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(13%,-12%,0) scale(1.2)}}
+html[data-light=studio] .light-atmosphere{opacity:.36}html[data-light=dim] .light-atmosphere{opacity:.12}
+html[data-light=studio] .light-atmosphere i,html[data-light=dim] .light-atmosphere i{animation:none}
+.header-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#light-mode{font:inherit;font-size:.86rem;font-weight:700;color:#d5e7ff;border:1px solid #8bbaff66;border-radius:99px;background:linear-gradient(150deg,#16366c,#091327);padding:9px 13px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff30,0 4px 14px #0007}
+#light-mode:hover{border-color:#a2ccff;box-shadow:0 0 20px #3974ff66}
+header.s{background:linear-gradient(180deg,#030712f5,#050b1bdd);border-bottom:1px solid #86b3ff24}
+main>section:first-child{isolation:isolate}
+.hero-signature{display:flex;align-items:center;gap:12px;margin:0 0 24px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.15rem,2.1vw,1.65rem);font-weight:700;line-height:1.18;letter-spacing:-.025em;color:#eef6ff}
+.hero-signature small{display:block;font:700 .67rem/1.6 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mint);margin-top:3px}
+.signature-mark{position:relative;display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:18px;border:1px solid #9ac6ff88;background:linear-gradient(145deg,#244b91aa,#07142e);box-shadow:inset 0 1px 0 #ffffff60,0 0 25px #3974ff66;overflow:hidden}
+.signature-mark svg{width:37px;height:37px;filter:drop-shadow(0 0 8px #3974ff)}
+.signature-mark::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#dbeaff44 48%,transparent 60%);transform:translateX(-90%);animation:badge-glare 6s ease-in-out infinite;pointer-events:none}
+@keyframes badge-glare{0%,55%{transform:translateX(-90%)}80%,100%{transform:translateX(90%)}}
+h1,h2{background-image:linear-gradient(110deg,#fff 12%,#e0ecff 38%,#8bbaff 72%,#b3a3ff 100%);filter:drop-shadow(0 8px 25px #3974ff50)}
+.card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#adcaff1f,#152b5724 45%,#03091c66);border-color:#99bfff45;box-shadow:inset 0 1px 0 #e7f2ff42,inset 1px 0 0 #93baff1c,0 8px 18px #0008,0 28px 60px -18px #000,0 35px 80px -42px #3974ff88}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at var(--glare-x,12%) var(--glare-y,0%),#cfe5ff24,transparent 46%),linear-gradient(120deg,#ffffff0b,transparent 35%);opacity:.65;transition:opacity .3s}
+.card:hover::after{opacity:1}.card:hover{border-color:#9cc5ff99;box-shadow:inset 0 1px 0 #e7f2ff66,0 12px 25px #0009,0 0 42px #3974ff44}
+.studio{background:radial-gradient(ellipse at 95% 0%,#456aff55,transparent 50%),linear-gradient(145deg,#12264b,#02050f);box-shadow:inset 0 1px 0 #d9e8ff55,0 22px 70px #0008}
+.trace{box-shadow:inset 0 0 30px #3974ff23,0 0 20px #3974ff20}.trace path{stroke:var(--light-cyan)}
+.btn:not(.o){background:linear-gradient(165deg,#789dff,#3974ff 42%,#204ac3 90%);box-shadow:inset 0 1px 0 #ffffff85,inset 0 -1px 0 #142c8799,0 7px 18px #0008,0 0 22px #3974ff55}
+.btn.o{background:linear-gradient(150deg,#c5dbff18,#213b771c);border-color:#8bbaff66}
+.sound-panel summary,#pause{background:linear-gradient(150deg,#132a50f5,#050c1cf5);box-shadow:inset 0 1px 0 #ffffff25,0 5px 20px #0009}
+#intro{background:radial-gradient(ellipse at 50% 44%,#1c398c,#07122e 42%,#000 80%)}
+#intro svg{filter:drop-shadow(0 0 28px #3974ff) drop-shadow(0 0 55px #5de7ff55)}
+.on3d main>section:first-child::before{content:"CARDIO CARE MODE";font-size:5.2vw;opacity:.2;letter-spacing:-.055em;color:#a6c7ff;filter:blur(.5px)}
+html[data-light=dim] .card::after{opacity:.2}html[data-light=dim] .signature-mark::after{animation:none}
+@media(max-width:760px){.header-tools{gap:6px}#light-mode{padding:6px 10px;font-size:.76rem}.hero-signature{margin-bottom:18px}.signature-mark{width:44px;height:44px;border-radius:14px}.signature-mark svg{width:31px;height:31px}.on3d main>section:first-child::before{font-size:8vw;top:20px}}
+@media(prefers-reduced-motion:reduce){.light-atmosphere i,.signature-mark::after{animation:none!important;will-change:auto}.card::after{transition:none}}
+</style><style id="language-styles">
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.language-control select{font:inherit;font-size:.86rem;font-weight:700;color:#e4efff;background:linear-gradient(150deg,#16366c,#091327);border:1px solid #8bbaff66;border-radius:99px;padding:9px 12px;cursor:pointer}
+.language-control option{background:#091327;color:#e4efff}
+html[dir=rtl] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .hero-signature{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.4}
+html[dir=rtl] .hero-signature small,html[dir=rtl] .studio .eyebrow{letter-spacing:0}
+html[dir=rtl] .on3d main>section:first-child{direction:ltr}
+html[dir=rtl] .on3d main>section:first-child>div{direction:rtl}
+html[dir=rtl] .me{margin-left:0;margin-right:18%}
+html[dir=rtl] .sound-panel{left:auto;right:14px}
+html[dir=rtl] .sound-box{left:auto;right:0}
+html[dir=rtl] #pause{right:auto;left:14px}
+html[dir=rtl] .trace svg{direction:ltr}
+@media(max-width:760px){.language-control select{padding:6px 9px;font-size:.76rem}html[dir=rtl] .me{margin-right:8%}}
+</style></head><body><div class="light-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="intro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C11 32 6 25 6 18a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 7-5 14-18 23Z"/><path d="M8 23h9l4-8 6 16 4-8h9"/></svg><p class="by">Darin Dler</p><p>presents Cardio Care Mode</p><p class="small">Supervised by Dr. Sarwar Hassan</p><button type="button">Skip intro</button></div>
+<script>(()=>{const i=document.getElementById('intro'),n=i.querySelector('.by'),end=()=>{i.remove();document.documentElement.classList.add('ready')};n.setAttribute('aria-label',n.textContent);n.innerHTML=[...n.textContent].map((c,k)=>`<i aria-hidden="true" style="animation-delay:${.4+k*.08}s">${c===' '?'&nbsp;':c}</i>`).join('');i.onclick=end;addEventListener('keydown',e=>{if(e.key==='Escape')end()});setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?0:3600)})();</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#000000"/><path d="M24 41C11 32 6 25 6 18a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 7-5 14-18 23Z" fill="#2f6bff"/><path d="M8 23h9l4-8 6 16 4-8h9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></symbol></svg>
+<header><div class="w"><span class="brand"><svg width="36" height="36" role="img" aria-label="Cardio Care Mode logo"><use href="#logo"/></svg>Cardio Care Mode</span>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#ai">On-device AI</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<div class="header-tools"><label class="language-control"><span class="sr-only">Website language</span><select id="site-language" aria-label="Website language"><option value="en">English</option><option value="ckb">کوردی (سۆرانی)</option></select></label><button type="button" id="light-mode" aria-label="Change lighting style">✦ Aurora</button><a class="btn" href="#parts">Explore the prototype</a></div></div></header>
+<main>
+<section class="w two" style="padding-top:40px"><div>
+<div class="hero-signature"><span class="signature-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#logo"/></svg></span><span>Cardio Care Mode<small>Connected health prototype</small></span></div>
+<h1>Your signals, connected in one calm view.</h1>
+<p>Cardio Care Mode brings together a wrist node, a bag node, and a phone app to organize sensor readings, daily check-ins, and event information.</p>
+<p class="row"><a class="btn" href="#how">Explore how it works</a><a class="btn o" href="#parts">See the prototype</a><button class="btn o" id="send" type="button">Send a signal</button><a class="btn" href="https://github.com/darindler2020-web/Cardio-care" target="_blank" rel="noopener">Download from GitHub</a></p>
+<p class="small">Cardio Care Mode is a prototype project. It is not a medical device and does not replace professional care or local emergency services.</p><p class="credit">Made by Darin Dler · Supervised by Dr. Sarwar Hassan</p></div>
+<figure class="stage" id="stage"><div class="wire" aria-hidden="true"></div>
+<div class="lay l1"><div class="plate" aria-hidden="true"><i class="d watch"></i></div><p><b>Wrist node</b>Senses at the wrist</p></div>
+<div class="lay l2"><div class="plate" aria-hidden="true"><i class="d bag"></i></div><p><b>Bag node</b>Adds ECG, motion and location</p></div>
+<div class="lay l3"><div class="plate" aria-hidden="true"><i class="d phone"></i></div><p><b>Phone app</b>Brings the record together</p></div>
+<figcaption style="position:absolute;bottom:-12px">Wrist → Bag → Phone</figcaption></figure></section>
+
+<section class="w" id="parts"><h2>Three parts. One connected picture.</h2><p class="small">Prototype hardware. Drawings are simplified illustrations.</p>
+<div class="three">
+<article class="card"><div class="render" aria-hidden="true"><div class="r" style="width:90px;height:160px;border-radius:44px">OLED<br>status</div></div><h3>Wrist node</h3><p>Collects wrist sensor data, including pulse and oxygen estimates, GSR, and temperature. It can show status on its small display and provide vibration alerts.</p><ul class="tags"><li>PPG</li><li>GSR</li><li>Temperature</li><li>OLED</li><li>Vibration</li></ul></article>
+<article class="card"><div class="render" aria-hidden="true"><div class="r" style="width:160px;height:110px;border-radius:24px 24px 34px 34px">Bag node</div></div><h3>Bag node</h3><p>Collects ECG and motion data, supports GPS, and connects with the wrist node. It can provide local alerts and send device information to the phone.</p><ul class="tags"><li>ECG</li><li>Motion</li><li>GPS</li><li>Buzzer</li><li>Audio module</li></ul></article>
+<article class="card"><div class="render" aria-hidden="true"><div class="r" style="width:96px;height:168px;border-radius:18px">Wrist: connected<br>Daily report<br>AI chat</div></div><h3>Phone app</h3><p>Brings the nodes’ information together, saves records locally when offline, shows device connection status, and supports daily reports.</p><ul class="tags"><li>Status</li><li>Daily report</li><li>Text chat</li></ul></article></div></section>
+
+<section class="w" id="signal-lab"><div class="studio">
+<p class="eyebrow">Interactive prototype</p><h2>Signal studio</h2>
+<p>Follow a fictional signal through the three devices, or explore what happens when a connection pauses.</p>
+<div class="studio-options" role="group" aria-label="Demo scenario"><button type="button" class="studio-option" data-scenario="connected" aria-pressed="true">Connected journey</button><button type="button" class="studio-option" data-scenario="interrupted" aria-pressed="false">Connection pause</button></div>
+<div class="trace" aria-hidden="true"><svg viewBox="0 0 800 110" preserveAspectRatio="none"><path d="M0 57 H45 l8 -5 8 5 h16 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 h34 l8 -5 8 5 h18 l7 -10 7 25 10 -51 10 42 8 -6 H800"/></svg></div>
+<p class="small">Illustrative waveform · No live health data</p>
+<ol class="demo-nodes"><li data-state="idle"><b>01 · Wrist</b><small>Collect</small></li><li data-state="idle"><b>02 · Bag</b><small>Relay</small></li><li data-state="idle"><b>03 · Phone</b><small>Record</small></li></ol>
+<p class="studio-status" role="status" aria-live="polite">Ready to run the demonstration.</p>
+<div class="studio-controls"><button type="button" class="studio-action" id="run-demo">Run demonstration</button><button type="button" class="studio-option" id="reset-demo">Reset</button></div>
+<p class="small">Optional sound cues can be enabled with the sound control. These are interface effects, not medical alerts.</p>
+</div></section>
+<section class="w" id="how"><h2>From sensor to daily report</h2>
+<div class="three steps" style="margin-top:44px">
+<article class="card step"><div class="ico" aria-hidden="true">◎</div><h3>1. Collect</h3><p>The wrist and bag nodes collect data. Each node reports its readings and whether the relevant sensor data is valid.</p></article>
+<article class="card step"><div class="ico" aria-hidden="true">⇄</div><h3>2. Connect</h3><p>The phone receives and saves information. The app shows the connection state and stores available records so they remain accessible offline.</p></article>
+<article class="card step"><div class="ico" aria-hidden="true">✦</div><h3>3. Understand</h3><p>An on-device language model can answer text questions and summarize approved sensor and check-in information. Responses are informational, not a diagnosis.</p></article></div>
+<p><b>4. You choose whether to sync.</b> Online sync and conversation sync are separate options. The AI is designed to run on the phone without sending prompts to a cloud AI service.</p></section>
+
+<section class="w two"><div><h2>Know what is connected</h2><p>Cardio Care Mode is designed to show each connection separately. If a device stops sending information, the app can show its last-seen time and notify you when the connection is lost or restored, subject to phone notification and background settings.</p><p>The phone screen turning off does not by itself mean the monitoring connection stopped.</p></div>
+<div class="card"><h3>Example status</h3><div class="line"><span>Wrist to Bag</span><b class="ok">● Connected</b></div><div class="line"><span>Bag to phone</span><b class="warn">▲ Lost, last seen 09:42</b></div><div class="line"><span>Online sync</span><b>○ Off</b></div></div></section>
+
+<section class="w two" id="ai"><div><h2>A conversation that stays on your phone</h2><p>Cardio Care Mode is designed to use a real on-device language model, not only a menu of preset commands. Ask in your own words, ask follow-ups, and review saved daily conversations.</p>
+<p>The AI can:</p><ul><li>Explain what the app recorded in a daily report.</li><li>Summarize changes in available sensor data and identify missing or invalid readings.</li><li>Ask optional daily check-in questions about how you feel, known conditions, new symptoms, when they began, and whether they are worsening.</li><li>Help organize questions you may want to ask a clinician.</li><li>Support Sorani and Kurmanji Kurdish, after both dialects have been tested on the target phone.</li></ul>
+<p>AI replies are text only. Daily check-ins may offer speech-to-text when offline transcription is available; you can review or edit the transcript before saving. Otherwise, keyboard input remains available.</p></div>
+<div><div class="card glow"><h3>Illustrative example</h3><p class="row"><span class="tag ok">✓ English (shown)</span><span class="tag">Sorani (to be tested)</span><span class="tag">Kurmanji (to be tested)</span></p><div class="bub me">Can you summarize today’s report?</div><div class="bub">Today’s example record has wrist temperature and pulse estimates. ECG data is missing for part of the afternoon, so I can’t summarize that period. You also added one check-in note. This is a summary of records, not a diagnosis.</div></div>
+<p class="card small" style="margin-top:16px">The AI does not diagnose, prescribe medication, or decide whether an emergency is happening. Emergency alerts and SOS actions must work without waiting for the AI.</p></div></section>
+
+<section class="w" id="privacy"><h2>Your information. Your choices.</h2>
+<div class="two" style="grid-template-columns:1fr auto 1fr;gap:20px"><div class="card"><h3>On your phone</h3><p>Local records, offline AI, daily conversations, and reports.</p></div><div class="tog" aria-hidden="true"></div><div class="card"><h3>When you choose to sync</h3><p>Selected records can sync online. Conversation sync is a separate choice.</p></div></div>
+<p class="small">The switch is an illustration, not a privacy control.</p>
+<p>Online sync is designed to be an explicit, visible status. You should be able to review, export, and delete your saved profile and conversation data. Health details you enter are labeled as self-reported and kept separate from device readings. The AI is designed not to send personal health conversations to an online AI service.</p></section>
+
+<section class="w two" id="reports"><div><h2>A clearer record of each day</h2><p>Daily reports can combine sensor summaries with separate, clearly labeled user check-ins. Each report should show timestamps and identify data that is missing or invalid.</p><p>You can add personal notes and export selected information to Excel or CSV. Full conversation transcripts are not included unless you choose to include them.</p><a class="btn o" href="#sample">View the report features</a></div>
+<div id="sample"><div class="card"><h3>Example report</h3><p class="small">Fictional data for 12 March</p><div class="line"><span>Wrist temperature, 09:00</span><b class="ok">✓ Valid</b></div><div class="line"><span>ECG, 14:00–15:00</span><b class="warn">▲ Missing</b></div><div class="line"><span>“Felt tired after lunch”, 15:10</span><b class="user">✎ User-reported</b></div></div>
+<div class="card xl"><span aria-hidden="true">▤</span><b aria-hidden="true">→</b><span aria-hidden="true">▦</span><p style="margin:0">Planned Excel and CSV export. You choose what goes in.</p></div></div></section>
+
+<section class="w" id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Does Cardio Care Mode work without internet?</summary><p>The app is designed to keep local records available offline. AI responses are intended to run on the phone after a compatible model is installed. Online sync requires an internet connection.</p></details>
+<details><summary>Does the AI diagnose health conditions?</summary><p>No. It can summarize recorded information and provide general educational explanations, but it does not diagnose or replace a clinician.</p></details>
+<details><summary>Does the AI speak out loud?</summary><p>No. AI responses are text only. Daily check-ins may support speech-to-text when compatible offline transcription is available.</p></details>
+<details><summary>Which Kurdish dialects are supported?</summary><p>The project aims to support Sorani and Kurmanji. Each dialect must be tested on the target phone before we describe it as fully supported.</p></details>
+<details><summary>Can I export my reports?</summary><p>The app is planned to support user-controlled Excel and CSV exports. The phone database remains the live offline record.</p></details>
+<details><summary>What if there is an emergency?</summary><p>The app is a prototype and cannot guarantee emergency detection or message delivery. Follow local emergency guidance. Manual SOS should not depend on AI or internet access.</p></details></section>
+
+<section class="w" style="text-align:center"><h2 style="margin-inline:auto">A connected prototype, designed to make the daily picture easier to follow.</h2><p>See how the parts fit together: the Wrist node, Bag node, phone app, and on-device AI.</p><a class="btn" href="#parts">Explore the prototype</a> <a class="btn o" href="https://github.com/darindler2020-web/Cardio-care" target="_blank" rel="noopener">Download from GitHub</a></section>
+</main>
+<footer><div class="w"><div class="card contact" id="contact"><h2>Get in touch</h2><p>Questions about the prototype? Send an email.</p><p><a class="btn" href="mailto:darindler2020@gmail.com">darindler2020@gmail.com</a> <span class="tag">Contact for Collaboration</span></p><p class="credit">Made by Darin Dler · Supervised by Dr. Sarwar Hassan</p></div><b>Cardio Care Mode</b><p>A connected health-monitoring prototype.</p><nav aria-label="Footer"><a href="#how">How it works</a><a href="#ai">AI</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+<p class="small">Prototype only. Not a medical device. Do not use this website or app as a substitute for professional medical care or emergency services.</p></div></footer>
+<script>
+(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData,h=document.querySelector('header'),s=document.getElementById('stage');
+const f=()=>{h.classList.toggle('s',scrollY>20);if(!calm)s.style.setProperty('--p',Math.min(scrollY/320,1))};
+addEventListener('scroll',f,{passive:true});f();
+if(!calm&&'IntersectionObserver'in window){document.documentElement.classList.add('mv');const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.4});document.querySelectorAll('.step').forEach(x=>o.observe(x))}})();
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{const T=window.THREE;if(!T||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;
+let R;try{R=new T.WebGLRenderer({alpha:true,antialias:true})}catch(e){return}
+const c=R.domElement;c.id='c3';c.setAttribute('aria-hidden','true');document.body.prepend(c);document.documentElement.classList.add('on3d');
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const S=new T.Scene,C=new T.PerspectiveCamera(35,1,.1,100);C.position.z=12;
+S.add(new T.HemisphereLight(0xc4d6ff,0x000000,.9));
+[[0xffffff,-4,5,7,.8],[0x2f6bff,6,-2,3,1.6],[0x6c7bff,-5,-3,-2,1.2]].forEach(a=>{const l=new T.PointLight(a[0],a[4],30);l.position.set(a[1],a[2],a[3]);S.add(l)});
+const mat=color=>new T.MeshPhysicalMaterial({color,metalness:.65,roughness:.26,clearcoat:1,clearcoatRoughness:.12});
+const basic=o=>new T.MeshBasicMaterial(o);
+const tex=(w,h,draw)=>{const k=document.createElement('canvas');k.width=w;k.height=h;draw(k.getContext('2d'));return new T.CanvasTexture(k)};
+const dot=tex(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.45,'#ffffff55');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const env=tex(512,256,x=>{const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#3f6fe0');g.addColorStop(.5,'#050b1f');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,512,256);x.fillStyle='#fff';x.fillRect(90,50,70,28);x.fillRect(340,30,36,90)});env.mapping=T.EquirectangularReflectionMapping;S.environment=new T.PMREMGenerator(R).fromEquirectangular(env).texture;
+const soft=(size,opacity)=>({map:dot,color:0x2f6bff,size,opacity,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
+const slab=(w,h,r,d,col)=>{const s=new T.Shape,x=w/2-r,y=h/2-r,q=Math.PI/2;[[x,y],[-x,y],[-x,-y],[x,-y]].forEach((p,i)=>s.absarc(p[0],p[1],r,i*q,(i+1)*q));const g=new T.ExtrudeGeometry(s,{depth:d,bevelThickness:.06,bevelSize:.05,bevelSegments:4,curveSegments:16});g.translate(0,0,-d/2);return new T.Mesh(g,mat(col))};
+const screen=(w,h,z)=>{const k=document.createElement('canvas');k.width=w*256;k.height=h*256;const x=k.getContext('2d'),q=Math.min(k.width,k.height)*.8/48;x.fillStyle='#020617';x.fillRect(0,0,k.width,k.height);x.translate(k.width/2-24*q,k.height/2-24*q);x.scale(q,q);x.fillStyle='#2f6bff';x.fill(new Path2D('M24 41C11 32 6 25 6 18a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 7-5 14-18 23Z'));x.strokeStyle='#fff';x.lineWidth=2.5;x.lineJoin='round';x.stroke(new Path2D('M8 23h9l4-8 6 16 4-8h9'));const m=new T.Mesh(new T.PlaneGeometry(w,h),basic({map:new T.CanvasTexture(k)}));m.position.z=z;return m};
+const root=new T.Group;S.add(root);
+const dev=[0,1,2].map(()=>{const g=new T.Group;root.add(g);return g});
+dev.forEach(g=>{const s=new T.Sprite(new T.SpriteMaterial({map:dot,color:0x2f6bff,opacity:.45,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));s.scale.set(4.4,4.4,1);s.position.z=-.9;s.raycast=()=>{};g.add(s)});
+const band=new T.Mesh(new T.TorusGeometry(1,.16,20,80),mat(0x13286b));band.rotation.y=Math.PI/2;band.scale.z=2.6;
+const face=slab(1.15,1.35,.35,.3,0x1d3fa8);face.position.z=1.1;
+dev[0].add(band,face,screen(.9,1.05,1.33));
+const knob=new T.Mesh(new T.CylinderGeometry(.09,.09,.7,20),mat(0x6fa8ff));knob.position.set(.7,1,0);
+dev[1].add(slab(2.3,1.6,.4,.7,0x1a37a0),knob,screen(1.8,.85,.43));
+dev[2].add(slab(1.5,2.9,.28,.16,0x8fa6d9),screen(1.34,2.7,.16));
+const ring=new T.Group;ring.add(new T.Mesh(new T.TorusGeometry(3,.025,8,200),basic({color:0x6fa8ff})),new T.Mesh(new T.TorusGeometry(3,.14,12,200),basic({color:0x2f6bff,transparent:true,opacity:.18,blending:T.AdditiveBlending,depthWrite:false})));
+const ball=new T.SphereGeometry(.09,12,12),white=basic({color:0xffffff});
+const bead=new T.Mesh(ball,white);bead.position.x=3;ring.add(bead);ring.rotation.set(1.3,-.25,0);root.add(ring);
+const ring2=ring.clone();ring2.rotation.set(-1.1,.5,0);ring2.scale.setScalar(.82);root.add(ring2);
+const lg=new T.BufferGeometry,pa=new T.BufferAttribute(new Float32Array(9),3);lg.setAttribute('position',pa);
+const line=new T.Line(lg,new T.LineBasicMaterial({color:0x6fa8ff,transparent:true,opacity:.5}));line.frustumCulled=false;root.add(line);
+const dots=[0,1,2,3].map(()=>{const d=new T.Mesh(ball,white);root.add(d);return d});
+const sg=new T.BufferGeometry;sg.setAttribute('position',new T.BufferAttribute(Float32Array.from({length:900},(_,i)=>(Math.random()-.5)*(i%3==2?10:22)),3));
+const plus=c=>{const g=new T.Group;g.add(slab(.7,.22,.1,.16,c),slab(.22,.7,.1,.16,c));return g};
+const shapes=Array.from({length:16},(_,i)=>{const c=[0x2f6bff,0x1a37a0,0x6fa8ff][i%3],m=i%4?new T.Mesh([new T.IcosahedronGeometry(.45,0),new T.TorusGeometry(.42,.13,16,48),new T.OctahedronGeometry(.45)][i%4-1],mat(c)):plus(c);m.position.set((Math.random()-.5)*26,0,-7-Math.random()*5);m.userData.y=Math.random()*12;m.traverse(o=>{if(o.material){o.material.transparent=true;o.material.opacity=.55}});S.add(m);return m});
+const bg=new T.BufferGeometry;bg.setAttribute('position',new T.BufferAttribute(Float32Array.from({length:150},(_,i)=>i%3==2?-3-Math.random()*6:(Math.random()-.5)*20),3));const bok=new T.Points(bg,new T.PointsMaterial(soft(.9,.4)));S.add(bok);
+S.add(new T.Points(sg,new T.PointsMaterial({color:0x6fa8ff,size:.035,transparent:true,opacity:.6})));
+const HOME=[[-1.9,1.4,0],[0,0,-.4],[1.7,-.9,.8]],BASE=[-.55,-.3,-.3],v=new T.Vector3;
+const parts=document.getElementById('parts'),cards=[...parts.querySelectorAll('article')];
+let mx=0,my=0,sig=0,pick=-1,moved=0,paused=false,t=0,spin=0,down=null,last=performance.now();
+const btn=document.createElement('button');btn.id='pause';btn.textContent='Pause motion';btn.onclick=()=>{paused=!paused;btn.textContent=paused?'Play motion':'Pause motion';document.documentElement.classList.toggle('still',paused)};document.body.append(btn);
+addEventListener('pointerdown',e=>{moved=0;if(!e.target.closest('a,button,summary,header'))down=e.clientX});
+addEventListener('pointermove',e=>{if(down!==null){moved+=Math.abs(e.clientX-down);spin=Math.max(-1.2,Math.min(1.2,spin+(e.clientX-down)*.006));down=e.clientX}});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>down=null));
+const ray=new T.Raycaster;addEventListener('click',e=>{if(moved>6||e.target.closest('a,button,summary,header,.card')||parts.getBoundingClientRect().top<innerHeight/2)return;ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);const hit=ray.intersectObjects(dev,true)[0],n=hit?dev.indexOf(hit.object.parent):-1;pick=n===pick?-1:n;if(hit)ring.scale.setScalar(1.25)});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+document.getElementById('send').onclick=()=>{sig=performance.now()};
+const glow=k=>{const h=new T.Mesh(ball,basic({color:0x2f6bff,transparent:true,opacity:.35,blending:T.AdditiveBlending,depthWrite:false}));h.scale.setScalar(k);return h};
+dots.forEach(d=>d.add(glow(2.6)));const orb=new T.Mesh(ball,white);orb.scale.setScalar(2);orb.add(glow(2.8));orb.visible=false;root.add(orb);
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',size);size();
+const loop=now=>{requestAnimationFrame(loop);if(!paused)t+=Math.max(0,Math.min((now-last)/1000,.05));last=now;
+const mid=innerHeight/2,r=parts.getBoundingClientRect(),hero=r.top>mid,rest=r.bottom<mid;
+let f=-1;if(!hero&&!rest){let best=1e9;cards.forEach((el,i)=>{const b=el.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-mid);if(d<best){best=d;f=i}})}
+if(hero&&pick>=0)f=pick;
+const p=Math.min(scrollY/(innerHeight*.6),1);
+dev.forEach((g,i)=>{const h=HOME[i];let s=1;if(f<0){const k=rest?.6:1-.4*p;v.set(h[0]*k,h[1]*k,h[2])}else if(i===f){v.set(0,0,2);s=1.25}else{v.set((i-f)*2.6,(f-i)*1.4,-4);s=.6}
+v.y+=Math.sin(t*.8+i*2)*.08;g.position.lerp(v,.07);g.scale.setScalar(g.scale.x+(s-g.scale.x)*.07);g.rotation.y=BASE[i]+Math.sin(t*.4+i)*.25+mx*.3;g.rotation.x+=(my*.22-g.rotation.x)*.08;pa.setXYZ(i,g.position.x,g.position.y,g.position.z-.7)});
+pa.needsUpdate=true;
+if(!paused&&now-sig>7000)sig=now;
+const u=sig?Math.max(0,(now-sig)/900):9;orb.visible=u<2;if(u<2){const n=u|0;orb.position.lerpVectors(dev[n].position,dev[n+1].position,u-n);orb.position.z+=.6}
+const k=Math.round(u);if(k<3&&Math.abs(u-k)<.08)dev[k].scale.setScalar(dev[k].scale.x+.05);
+dots.forEach((d,i)=>{const u=(t*.3+i/4)%1*2,n=u|0;d.position.lerpVectors(dev[n].position,dev[n+1].position,u-n);d.position.z-=.7});
+ring.rotation.z=t*.25;ring2.rotation.z=-t*.18;bok.rotation.z=t*.012;
+shapes.forEach((m,i)=>{m.rotation.set(Math.sin(t*.4+i)*.6,Math.sin(t*.3+i*2)*.9,i%4?t*.12+i:0);m.position.y=(m.userData.y+t*.15+scrollY*.003)%12-6});ring.scale.setScalar(ring.scale.x+(1-ring.scale.x)*.05);
+if(innerWidth<760){root.position.set(0,1.6,0);root.scale.setScalar(.5)}else{root.position.set(C.aspect*2,0,0);root.scale.setScalar(.82*Math.min(1,C.aspect/1.7))}
+if(down===null)spin*=.97;root.rotation.y=spin;c.style.opacity=rest?.28:1;R.render(S,C)};
+requestAnimationFrame(loop)})();
+</script><script>
+(()=>{const bar=document.createElement('div');bar.id='bar';document.body.append(bar);addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;
+document.documentElement.classList.add('an');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('main h2,main .card,main details').forEach(x=>{x.classList.add('rv');o.observe(x)})})();
+</script><script>
+(()=>{const info={PPG:'An optical sensor used to estimate pulse and oxygen level.',GSR:'Measures changes in how well skin conducts electricity.',Temperature:'Reads temperature at the wrist.',OLED:'A small screen that shows status.',Vibration:'A buzz you can feel for alerts.',ECG:'Senses the heart’s electrical signal. Not for diagnosis.',Motion:'Detects movement.',GPS:'Provides location when a signal is available.',Buzzer:'A local sound alert.','Audio module':'Plays stored sounds.',Status:'Shows which devices are connected.','Daily report':'A dated summary with missing data marked.','Text chat':'Ask the on-device AI in your own words.'};
+document.querySelectorAll('.tags').forEach(u=>{const p=document.createElement('p');p.className='hint';p.setAttribute('aria-live','polite');p.textContent='Tap a label to learn more.';u.after(p);u.querySelectorAll('li').forEach(li=>{const k=li.textContent;li.innerHTML=`<button type="button" aria-pressed="false">${k}</button>`;const b=li.firstChild;b.onclick=()=>{p.textContent=info[k];u.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}})});
+const a=document.querySelector('.bub:not(.me)');a.innerHTML=a.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.3+i*.06}s">${w}</span>`).join(' ')})();
+</script><details class="sound-panel" id="sound-panel"><summary id="sound-summary">♪ Sound off</summary><div class="sound-box">
+<p><b>Interface sounds</b></p><p class="small">Optional tones for the signal demo and controls.</p>
+<button type="button" id="sound-toggle" aria-pressed="false">Enable sounds</button>
+<div class="sound-row"><label for="sound-volume">Volume</label></div><input id="sound-volume" type="range" min="0" max="100" value="35">
+<div class="sound-row"><button type="button" id="sound-preview">Preview tone</button></div>
+</div></details>
+<script id="studio-behavior">
+(()=>{
+  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+  let audio=null, enabled=false;
+  const volume=$('#sound-volume'), toggle=$('#sound-toggle'), summary=$('#sound-summary');
+  function tone(kind='tap', preview=false){
+    if(!enabled&&!preview)return;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    try{
+      if(!audio)audio=new Audio();
+      if(audio.state==='suspended')audio.resume().catch(()=>{});
+      const notes={tap:[660],start:[440,587],wrist:[523],bag:[659],phone:[784,1047],pause:[440,349]}[kind]||[660];
+      const level=Number(volume.value)/100;
+      if(!level)return;
+      notes.forEach((freq,i)=>{
+        const t=audio.currentTime+.015+i*.115, osc=audio.createOscillator(), gain=audio.createGain();
+        osc.type='sine';osc.frequency.value=freq;
+        gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.075*level,t+.018);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
+        osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.15);
+        osc.onended=()=>{osc.disconnect();gain.disconnect()};
+      });
+    }catch(e){ /* Audio may be unavailable in some browsers. */ }
+  }
+  toggle.addEventListener('click',()=>{
+    enabled=!enabled;toggle.setAttribute('aria-pressed',String(enabled));
+    toggle.textContent=enabled?'Mute sounds':'Enable sounds';summary.textContent=enabled?'♪ Sound on':'♪ Sound off';
+    if(enabled)tone('start');
+  });
+  $('#sound-preview').addEventListener('click',()=>tone('phone',true));
+  const nodes=all('.demo-nodes li'), trace=$('.trace'), status=$('.studio-status'), run=$('#run-demo');
+  let scenario='connected', timers=[];
+  function clear(){timers.forEach(clearTimeout);timers=[];trace.classList.remove('active');nodes.forEach(n=>n.dataset.state='idle');run.disabled=false;}
+  function reset(){clear();status.textContent='Ready to run the demonstration.';}
+  function step(index,label,sound){nodes.forEach((n,i)=>n.dataset.state=i<index?'done':i===index?'active':'idle');status.textContent=label;tone(sound);}
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function start(){
+    clear();run.disabled=true;trace.classList.add('active');tone('start');
+    step(0,'Wrist node collects the example signal.','wrist');
+    later(()=>step(1,'Bag node receives the example signal.','bag'),850);
+    if(scenario==='interrupted'){
+      later(()=>{nodes[0].dataset.state='done';nodes[1].dataset.state='paused';status.textContent='Phone connection paused. The example record has not arrived.';trace.classList.remove('active');tone('pause');run.disabled=false;},1700);
+    }else{
+      later(()=>step(2,'Phone receives the example record.','phone'),1700);
+      later(()=>{nodes.forEach(n=>n.dataset.state='done');status.textContent='Journey complete. The example record is ready to review.';trace.classList.remove('active');run.disabled=false;},2550);
+    }
+  }
+  all('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{
+    scenario=b.dataset.scenario;all('[data-scenario]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset();tone();
+  }));
+  run.addEventListener('click',start);$('#reset-demo').addEventListener('click',()=>{reset();tone()});
+  const send=$('#send');
+  send.addEventListener('click',()=>{scenario='connected';all('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scenario===scenario)));start();});
+  all('.tags button, main summary').forEach(b=>b.addEventListener('click',()=>tone()));
+})();
+</script>
+<script id="lighting-controls">
+(()=>{
+ const root=document.documentElement,button=document.getElementById('light-mode');
+ const modes=['aurora','studio','dim'],labels=['Aurora','Studio','Dim'];let index=0;
+ button.addEventListener('click',()=>{index=(index+1)%modes.length;root.dataset.light=modes[index];button.textContent='✦ '+labels[index];button.setAttribute('aria-label','Lighting style: '+labels[index]+'. Change lighting style');});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer: fine)').matches){
+  document.querySelectorAll('.card').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--glare-x',(100*(e.clientX-r.left)/r.width)+'%');card.style.setProperty('--glare-y',(100*(e.clientY-r.top)/r.height)+'%');});
+   card.addEventListener('pointerleave',()=>{card.style.removeProperty('--glare-x');card.style.removeProperty('--glare-y');});
+  });
+ }
+})();
+</script>
+<script id="language-behavior">
+(()=>{
+ const translations={"presents Cardio Care Mode":"پێشکەشی دەکات Cardio Care Mode","Supervised by Dr. Sarwar Hassan":"بە چاودێری د. سەروەر حەسەن","Skip intro":"تێپەڕاندنی پێشەکی","How it works":"چۆن کار دەکات","On-device AI":"زیرەکی دەستکرد لەسەر ئامێر","Privacy":"تایبەتمەندی","FAQ":"پرسیارە باوەکان","Contact":"پەیوەندی","✦ Aurora":"✦ ڕووناکی ڕەنگاوڕەنگ","✦ Studio":"✦ ستۆدیۆ","✦ Dim":"✦ کەم‌ڕووناک","Explore the prototype":"ناسینی نموونەی سەرەتایی","Connected health prototype":"نموونەی سەرەتایی تەندروستیی پەیوەست","Your signals, connected in one calm view.":"نیشانەکانت لە یەک دیمەنی ئارامدا پێکەوە ببینە.","Cardio Care Mode brings together a wrist node, a bag node, and a phone app to organize sensor readings, daily check-ins, and event information.":"Cardio Care Mode ئامێری مەچەک، ئامێری ناو جانتا و بەرنامەی مۆبایل پێکەوە دەبەستێت بۆ ڕێکخستنی خوێندنەوەی هەستەوەرەکان، تێبینییە ڕۆژانەکان و زانیاریی ڕووداوەکان.","Explore how it works":"چۆنیەتی کارکردن ببینە","See the prototype":"نموونەی سەرەتایی ببینە","Send a signal":"ناردنی نیشانە","Download from GitHub":"داگرتن لە GitHub","Cardio Care Mode is a prototype project. It is not a medical device and does not replace professional care or local emergency services.":"Cardio Care Mode پڕۆژەیەکی سەرەتاییە. ئامێرێکی پزیشکی نییە و جێگای چاودێریی پسپۆڕ یان خزمەتگوزاریی فریاکەوتنی ناوخۆ ناگرێتەوە.","Made by Darin Dler · Supervised by Dr. Sarwar Hassan":"دروستکراوە لەلایەن دارین دلێر · بە چاودێری د. سەروەر حەسەن","Wrist node":"ئامێری مەچەک","Senses at the wrist":"لەسەر مەچەک هەست دەکات","Bag node":"ئامێری جانتا","Adds ECG, motion and location":"ECG، جووڵە و شوێن زیاد دەکات","Phone app":"بەرنامەی مۆبایل","Brings the record together":"تۆمارەکان پێکەوە کۆدەکاتەوە","Wrist → Bag → Phone":"مەچەک ← جانتا ← مۆبایل","Three parts. One connected picture.":"سێ بەش، یەک دیمەنی پەیوەست.","Prototype hardware. Drawings are simplified illustrations.":"ڕەقەواڵەی سەرەتایی. وێنەکان هێڵکاریی سادەکراوەن.","OLED status":"دۆخی OLED","Collects wrist sensor data, including pulse and oxygen estimates, GSR, and temperature. It can show status on its small display and provide vibration alerts.":"داتای هەستەوەرەکانی مەچەک کۆدەکاتەوە، لەوانە خەمڵاندنی لێدانی دڵ و ئۆکسجین، GSR و پلەی گەرمی. دەتوانێت دۆخ لە شاشە بچووکەکەی پیشان بدات و بە لەرینەوە ئاگاداری بکاتەوە.","Temperature":"پلەی گەرمی","Vibration":"لەرینەوە","Collects ECG and motion data, supports GPS, and connects with the wrist node. It can provide local alerts and send device information to the phone.":"داتای ECG و جووڵە کۆدەکاتەوە، پشتگیری GPS دەکات و بە ئامێری مەچەکەوە دەبەسترێت. دەتوانێت ئاگادارکردنەوەی ناوخۆیی بدات و زانیاریی ئامێر بۆ مۆبایل بنێرێت.","Motion":"جووڵە","Buzzer":"دەنگدەر","Audio module":"بەشی دەنگ","Wrist: connected":"مەچەک مەوسڵە","Daily report":"ڕاپۆرتی ڕۆژانە","AI chat":"گفتوگۆی زیرەکی دەستکرد","Brings the nodes’ information together, saves records locally when offline, shows device connection status, and supports daily reports.":"زانیاریی ئامێرەکان کۆدەکاتەوە، لە کاتی نەبوونی ئینتەرنێتدا تۆمارەکان بە شێوەی ناوخۆیی پاشەکەوت دەکات، دۆخی پەیوەندی پیشان دەدات و پشتگیری ڕاپۆرتی ڕۆژانە دەکات.","Status":"دۆخ","Text chat":"گفتوگۆی نووسراو","Interactive prototype":"نموونەی سەرەتایی کارلێک‌پێکراو","Signal studio":"ستۆدیۆی نیشانە","Follow a fictional signal through the three devices, or explore what happens when a connection pauses.":"نیشانەیەکی خەیاڵی بە سێ ئامێرەکەدا بەدوادا بچۆ، یان ببینە کاتێک پەیوەندی دەوەستێت چی ڕوودەدات.","Connected journey":"ڕێگای پەیوەست","Connection pause":"وەستانی پەیوەندی","Illustrative waveform · No live health data":"شەپۆلی نموونەیی · هیچ داتای تەندروستیی ڕاستەوخۆ نییە","01 · Wrist":"٠١ · مەچەک","Collect":"کۆکردنەوە","02 · Bag":"٠٢ · جانتا","Relay":"گەیاندن","03 · Phone":"٠٣ · مۆبایل","Record":"تۆمارکردن","Ready to run the demonstration.":"ئامادەیە بۆ پیشاندان.","Run demonstration":"دەستپێکردنی پیشاندان","Reset":"گەڕاندنەوە","Optional sound cues can be enabled with the sound control. These are interface effects, not medical alerts.":"دەتوانیت بە دوگمەی دەنگ، دەنگە هەڵبژاردەییەکان چالاک بکەیت. ئەمانە کاریگەریی ڕووکارن و ئاگادارکردنەوەی پزیشکی نین.","From sensor to daily report":"لە هەستەوەرەوە بۆ ڕاپۆرتی ڕۆژانە","1. Collect":"١. کۆکردنەوە","The wrist and bag nodes collect data. Each node reports its readings and whether the relevant sensor data is valid.":"ئامێرەکانی مەچەک و جانتا داتا کۆدەکەنەوە. هەر ئامێرێک خوێندنەوەکانی خۆی و دروستیی داتای هەستەوەرە پەیوەندیدارەکان ڕادەگەیەنێت.","2. Connect":"٢. پەیوەستکردن","The phone receives and saves information. The app shows the connection state and stores available records so they remain accessible offline.":"مۆبایل زانیاری وەردەگرێت و پاشەکەوتی دەکات. بەرنامەکە دۆخی پەیوەندی پیشان دەدات و تۆمارە بەردەستەکان هەڵدەگرێت تا بەبێ ئینتەرنێت بەردەست بن.","3. Understand":"٣. تێگەیشتن","An on-device language model can answer text questions and summarize approved sensor and check-in information. Responses are informational, not a diagnosis.":"مۆدێلێکی زمانی لەسەر ئامێر دەتوانێت وەڵامی پرسیارە نووسراوەکان بداتەوە و زانیاریی ڕێگەپێدراوی هەستەوەر و تێبینییەکان پوخت بکاتەوە. وەڵامەکان زانیاریین و دەستنیشانکردنی نەخۆشی نین.","4. You choose whether to sync.":"٤. تۆ هەڵدەبژێریت هاوکاتکردن ئەنجام بدرێت یان نا.","Online sync and conversation sync are separate options. The AI is designed to run on the phone without sending prompts to a cloud AI service.":"هاوکاتکردنی ئۆنلاین و هاوکاتکردنی گفتوگۆکان دوو هەڵبژاردەی جیاوازن. زیرەکی دەستکرد بە شێوەیەک دیزاین کراوە لەسەر مۆبایل کار بکات و داواکارییەکان بۆ خزمەتگوزاریی هەوری نەنێرێت.","Know what is connected":"بزانە چی پەیوەستە","Cardio Care Mode is designed to show each connection separately. If a device stops sending information, the app can show its last-seen time and notify you when the connection is lost or restored, subject to phone notification and background settings.":"Cardio Care Mode بۆ پیشاندانی هەر پەیوەندییەک بە جیا دیزاین کراوە. ئەگەر ئامێرێک ناردنی زانیاری بوەستێنێت، بەرنامەکە دەتوانێت کاتی کۆتا پەیوەندی پیشان بدات و لە کاتی پچڕان یان گەڕانەوەی پەیوەندی ئاگادارت بکاتەوە، بە پێی ڕێکخستنەکانی ئاگادارکردنەوە و کارکردنی پاشبنەمای مۆبایل.","The phone screen turning off does not by itself mean the monitoring connection stopped.":"کوژانەوەی شاشەی مۆبایل بە تەنیا بە مانای وەستانی پەیوەندیی چاودێری نییە.","Example status":"نموونەی دۆخ","Wrist to Bag":"لە مەچەکەوە بۆ جانتا","● Connected":"● پەیوەست","Bag to phone":"لە جانتاوە بۆ مۆبایل","▲ Lost, last seen 09:42":"▲ پچڕاوە، کۆتا پەیوەندی 09:42","Online sync":"هاوکاتکردنی ئۆنلاین","○ Off":"○ ناچالاک","A conversation that stays on your phone":"گفتوگۆیەک کە لەسەر مۆبایلەکەت دەمێنێتەوە","Cardio Care Mode is designed to use a real on-device language model, not only a menu of preset commands. Ask in your own words, ask follow-ups, and review saved daily conversations.":"Cardio Care Mode بۆ بەکارهێنانی مۆدێلێکی زمانی ڕاستەقینە لەسەر ئامێر دیزاین کراوە، لەگەڵ فەرمانە پێش‌ئامادەکان. بە وشەکانی خۆت بپرسە، پرسیاری دواتر بکە و گفتوگۆ ڕۆژانە پاشەکەوتکراوەکان ببینەوە.","The AI can:":"زیرەکی دەستکرد دەتوانێت","Explain what the app recorded in a daily report.":"ئەوە ڕوون بکاتەوە کە بەرنامەکە لە ڕاپۆرتی ڕۆژانەدا تۆماری کردووە.","Summarize changes in available sensor data and identify missing or invalid readings.":"گۆڕانکارییەکانی داتای بەردەستی هەستەوەرەکان پوخت بکاتەوە و خوێندنەوە ونبوو یان نادروستەکان دیاری بکات.","Ask optional daily check-in questions about how you feel, known conditions, new symptoms, when they began, and whether they are worsening.":"پرسیاری هەڵبژاردەیی ڕۆژانە لەسەر هەستکردنت، دۆخە ناسراوەکان، نیشانە نوێیەکان، کاتی دەستپێکردن و خراپتربوونیان بکات.","Help organize questions you may want to ask a clinician.":"یارمەتیت بدات پرسیارەکانت بۆ پزیشک ڕێک بخەیت.","Support Sorani and Kurmanji Kurdish, after both dialects have been tested on the target phone.":"دوای تاقیکردنەوەی هەردوو شێوەزارەکە لەسەر مۆبایلی مەبەست، پشتگیریی سۆرانی و کورمانجی بکات.","AI replies are text only. Daily check-ins may offer speech-to-text when offline transcription is available; you can review or edit the transcript before saving. Otherwise, keyboard input remains available.":"وەڵامەکانی زیرەکی دەستکرد تەنها نووسراون. کاتێک گۆڕینی قسە بۆ نووسین بەبێ ئینتەرنێت بەردەست بێت، تێبینییە ڕۆژانەکان دەتوانن ئەم هەڵبژاردەیەیان هەبێت. پێش پاشەکەوتکردن دەتوانیت دەقەکە بپشکنیت یان دەستکاری بکەیت. کیبۆردیش بەردەستە.","Illustrative example":"نموونەی ڕوونکەرەوە","✓ English (shown)":"✓ ئینگلیزی (پیشاندراو)","Sorani (to be tested)":"سۆرانی (بۆ تاقیکردنەوە)","Kurmanji (to be tested)":"کورمانجی (بۆ تاقیکردنەوە)","Can you summarize today’s report?":"دەتوانیت ڕاپۆرتی ئەمڕۆ پوخت بکەیتەوە؟","Today’s example record has wrist temperature and pulse estimates. ECG data is missing for part of the afternoon, so I can’t summarize that period. You also added one check-in note. This is a summary of records, not a diagnosis.":"تۆماری نموونەیی ئەمڕۆ پلەی گەرمیی مەچەک و خەمڵاندنی لێدانی دڵی تێدایە. داتای ECG بۆ بەشێک لە دوای نیوەڕۆ نییە، بۆیە ناتوانم ئەو ماوەیە پوخت بکەمەوە. هەروەها یەک تێبینیی ڕۆژانەت زیاد کردووە. ئەمە پوختەی تۆمارەکانە و دەستنیشانکردنی نەخۆشی نییە.","The AI does not diagnose, prescribe medication, or decide whether an emergency is happening. Emergency alerts and SOS actions must work without waiting for the AI.":"زیرەکی دەستکرد نەخۆشی دەستنیشان ناکات، دەرمان نانووسێت و بڕیار نادات کە ئایا دۆخی فریاکەوتن هەیە. ئاگادارکردنەوە و کردارەکانی SOS دەبێت بەبێ چاوەڕوانیی زیرەکی دەستکرد کار بکەن.","Your information. Your choices.":"زانیارییەکانت، هەڵبژاردەکانت.","On your phone":"لەسەر مۆبایلەکەت","Local records, offline AI, daily conversations, and reports.":"تۆمارە ناوخۆییەکان، زیرەکی دەستکردی ئۆفلاین، گفتوگۆ ڕۆژانەکان و ڕاپۆرتەکان.","When you choose to sync":"کاتێک هاوکاتکردن هەڵدەبژێریت","Selected records can sync online. Conversation sync is a separate choice.":"تۆمارە هەڵبژێردراوەکان دەتوانن ئۆنلاین هاوکات بکرێن. هاوکاتکردنی گفتوگۆکان هەڵبژاردەیەکی جیاوازە.","The switch is an illustration, not a privacy control.":"ئەم دوگمەیە تەنها نموونەیە و کۆنترۆڵی تایبەتمەندی نییە.","Online sync is designed to be an explicit, visible status. You should be able to review, export, and delete your saved profile and conversation data. Health details you enter are labeled as self-reported and kept separate from device readings. The AI is designed not to send personal health conversations to an online AI service.":"هاوکاتکردنی ئۆنلاین بۆ ئەوە دیزاین کراوە دۆخێکی ڕوون و دیار بێت. دەبێت بتوانیت پڕۆفایل و داتای گفتوگۆ پاشەکەوتکراوەکانت ببینیتەوە، هەناردەیان بکەیت و بیانسڕیتەوە. وردەکارییە تەندروستییەکانی خۆت بە ناوی ڕاپۆرتی خۆت نیشان دەدرێن و لە خوێندنەوەی ئامێر جیا دەگیرێن. زیرەکی دەستکرد بە شێوەیەک دیزاین کراوە گفتوگۆی کەسیی تەندروستی بۆ خزمەتگوزاریی ئۆنلاین نەنێرێت.","A clearer record of each day":"تۆمارێکی ڕوونتر بۆ هەر ڕۆژێک","Daily reports can combine sensor summaries with separate, clearly labeled user check-ins. Each report should show timestamps and identify data that is missing or invalid.":"ڕاپۆرتە ڕۆژانەکان دەتوانن پوختەی هەستەوەرەکان لەگەڵ تێبینییە جیا و ڕوون نیشان‌کراوەکانی بەکارهێنەر کۆبکەنەوە. هەر ڕاپۆرتێک دەبێت کاتەکان و داتای ونبوو یان نادروست دیاری بکات.","You can add personal notes and export selected information to Excel or CSV. Full conversation transcripts are not included unless you choose to include them.":"دەتوانیت تێبینیی کەسی زیاد بکەیت و زانیاریی هەڵبژێردراو بۆ Excel یان CSV هەناردە بکەیت. دەقی تەواوی گفتوگۆکان تەنها کاتێک زیاد دەکرێت کە خۆت هەڵیبژێریت.","View the report features":"تایبەتمەندییەکانی ڕاپۆرت ببینە","Example report":"نموونەی ڕاپۆرت","Fictional data for 12 March":"داتای خەیاڵی بۆ ١٢ی ئازار","Wrist temperature, 09:00":"پلەی گەرمیی مەچەک، 09:00","✓ Valid":"✓ دروست","ECG, 14:00–15:00":"ECG، 14:00–15:00","▲ Missing":"▲ بەردەست نییە","“Felt tired after lunch”, 15:10":"«دوای نانی نیوەڕۆ ماندوو بووم»، 15:10","✎ User-reported":"✎ ڕاپۆرتی بەکارهێنەر","Planned Excel and CSV export. You choose what goes in.":"هەناردەکردن بۆ Excel و CSV لە پلان‌دایە. تۆ ناوەڕۆکەکە هەڵدەبژێریت.","Frequently asked questions":"پرسیارە باوەکان","Does Cardio Care Mode work without internet?":"ئایا Cardio Care Mode بەبێ ئینتەرنێت کار دەکات؟","The app is designed to keep local records available offline. AI responses are intended to run on the phone after a compatible model is installed. Online sync requires an internet connection.":"بەرنامەکە بۆ بەردەست‌هێشتنەوەی تۆمارە ناوخۆییەکان بەبێ ئینتەرنێت دیزاین کراوە. مەبەست ئەوەیە دوای دامەزراندنی مۆدێلێکی گونجاو وەڵامەکان لەسەر مۆبایل کار بکەن. هاوکاتکردنی ئۆنلاین پێویستی بە ئینتەرنێت هەیە.","Does the AI diagnose health conditions?":"ئایا زیرەکی دەستکرد دۆخی تەندروستی دەستنیشان دەکات؟","No. It can summarize recorded information and provide general educational explanations, but it does not diagnose or replace a clinician.":"نەخێر. دەتوانێت زانیاریی تۆمارکراو پوخت بکاتەوە و ڕوونکردنەوەی گشتیی فێرکاری بدات، بەڵام نەخۆشی دەستنیشان ناکات و جێگای پزیشک ناگرێتەوە.","Does the AI speak out loud?":"ئایا زیرەکی دەستکرد بە دەنگ قسە دەکات؟","No. AI responses are text only. Daily check-ins may support speech-to-text when compatible offline transcription is available.":"نەخێر. وەڵامەکان تەنها نووسراون. تێبینییە ڕۆژانەکان کاتێک گۆڕینی گونجاوی دەنگ بۆ نووسین بەبێ ئینتەرنێت بەردەست بێت، ڕەنگە پشتگیریی بکەن.","Which Kurdish dialects are supported?":"کام شێوەزارە کوردییەکان پشتگیری دەکرێن؟","The project aims to support Sorani and Kurmanji. Each dialect must be tested on the target phone before we describe it as fully supported.":"ئامانجی پڕۆژەکە پشتگیریی سۆرانی و کورمانجییە. هەر شێوەزارێک دەبێت لەسەر مۆبایلی مەبەست تاقی بکرێتەوە پێش ئەوەی بە تەواوی پشتگیریکراو بناسرێت.","Can I export my reports?":"ئایا دەتوانم ڕاپۆرتەکانم هەناردە بکەم؟","The app is planned to support user-controlled Excel and CSV exports. The phone database remains the live offline record.":"پلان دانراوە بەرنامەکە پشتگیریی هەناردەکردنی Excel و CSV بە کۆنترۆڵی بەکارهێنەر بکات. بنکەدراوەی مۆبایل وەک تۆماری بەردەوامی ئۆفلاین دەمێنێتەوە.","What if there is an emergency?":"ئەگەر دۆخی فریاکەوتن هەبوو چی؟","The app is a prototype and cannot guarantee emergency detection or message delivery. Follow local emergency guidance. Manual SOS should not depend on AI or internet access.":"بەرنامەکە نموونەیەکی سەرەتاییە و ناتوانێت دەستنیشانکردنی دۆخی فریاکەوتن یان گەیاندنی پەیام مسۆگەر بکات. ڕێنماییەکانی فریاکەوتنی ناوخۆ پەیڕەو بکە. SOS بە دەستی نابێت پشت بە زیرەکی دەستکرد یان ئینتەرنێت ببەستێت.","A connected prototype, designed to make the daily picture easier to follow.":"نموونەیەکی سەرەتایی پەیوەست، بۆ ئاسانترکردنی بەدواداچوونی دیمەنی ڕۆژانە دیزاین کراوە.","See how the parts fit together: the Wrist node, Bag node, phone app, and on-device AI.":"ببینە چۆن ئامێری مەچەک، ئامێری جانتا، بەرنامەی مۆبایل و زیرەکی دەستکردی سەر ئامێر پێکەوە کار دەکەن.","Get in touch":"پەیوەندیمان پێوە بکە","Questions about the prototype? Send an email.":"پرسیارت لەسەر نموونەی سەرەتایی هەیە؟ ئیمەیڵێک بنێرە.","Contact for Collaboration":"پەیوەندی بۆ هاوکاری","A connected health-monitoring prototype.":"نموونەیەکی سەرەتایی پەیوەست بۆ چاودێریی تەندروستی.","AI":"زیرەکی دەستکرد","Prototype only. Not a medical device. Do not use this website or app as a substitute for professional medical care or emergency services.":"تەنها نموونەی سەرەتاییە. ئامێرێکی پزیشکی نییە. ئەم ماڵپەڕ یان بەرنامەیە وەک جێگرەوەی چاودێریی پزیشکیی پسپۆڕ یان خزمەتگوزاریی فریاکەوتن بەکار مەهێنە.","♪ Sound off":"♪ دەنگ ناچالاکە","♪ Sound on":"♪ دەنگ چالاکە","Interface sounds":"دەنگەکانی ڕووکار","Optional tones for the signal demo and controls.":"دەنگی هەڵبژاردەیی بۆ پیشاندانی نیشانە و دوگمەکان.","Enable sounds":"چالاککردنی دەنگ","Mute sounds":"بێدەنگکردن","Volume":"ئاستی دەنگ","Preview tone":"تاقیکردنەوەی دەنگ","Wrist node collects the example signal.":"ئامێری مەچەک نیشانەی نموونەیی کۆدەکاتەوە.","Bag node receives the example signal.":"ئامێری جانتا نیشانەی نموونەیی وەردەگرێت.","Phone connection paused. The example record has not arrived.":"پەیوەندیی مۆبایل وەستاوە. تۆمارە نموونەییەکە نەگەیشتووە.","Phone receives the example record.":"مۆبایل تۆمارە نموونەییەکە وەردەگرێت.","Journey complete. The example record is ready to review.":"ڕێگاکە تەواو بوو. تۆمارە نموونەییەکە ئامادەی پێداچوونەوەیە.","Tap a label to learn more.":"کلیک لە ناونیشانێک بکە بۆ زانیاریی زیاتر.","An optical sensor used to estimate pulse and oxygen level.":"هەستەوەرێکی ئۆپتیکی بۆ خەمڵاندنی لێدانی دڵ و ئاستی ئۆکسجین.","Measures changes in how well skin conducts electricity.":"گۆڕانی گەیاندنی کارەبا لە پێستدا دەپێوێت.","Reads temperature at the wrist.":"پلەی گەرمیی مەچەک دەخوێنێتەوە.","A small screen that shows status.":"شاشەیەکی بچووک کە دۆخ پیشان دەدات.","A buzz you can feel for alerts.":"لەرینەوەیەک کە بۆ ئاگادارکردنەوە هەستی پێ دەکەیت.","Senses the heart’s electrical signal. Not for diagnosis.":"نیشانەی کارەبایی دڵ هەست پێ دەکات. بۆ دەستنیشانکردنی نەخۆشی نییە.","Detects movement.":"جووڵە دەستنیشان دەکات.","Provides location when a signal is available.":"کاتێک نیشانە بەردەستە شوێن دیاری دەکات.","A local sound alert.":"ئاگادارکردنەوەی دەنگی ناوخۆیی.","Plays stored sounds.":"دەنگە پاشەکەوتکراوەکان لێدەدات.","Shows which devices are connected.":"پیشان دەدات کام ئامێرەکان پەیوەستن.","A dated summary with missing data marked.":"پوختەیەکی بە بەروار کە داتای ونبووی تێدا دیاریکراوە.","Ask the on-device AI in your own words.":"بە وشەکانی خۆت لە زیرەکی دەستکردی سەر ئامێر بپرسە.","PPG":"PPG","GSR":"GSR","OLED":"OLED","ECG":"ECG","GPS":"GPS"};
+ Object.assign(translations,{
+   'Website language':'زمانی ماڵپەڕ',
+   'Change lighting style':'گۆڕینی شێوازی ڕووناکی',
+   'Lighting style: Aurora. Change lighting style':'شێوازی ڕووناکی ڕەنگاوڕەنگ. شێوازەکە بگۆڕە',
+   'Lighting style: Studio. Change lighting style':'شێوازی ستۆدیۆ. شێوازەکە بگۆڕە',
+   'Lighting style: Dim. Change lighting style':'شێوازی کەم‌ڕووناک. شێوازەکە بگۆڕە',
+   'Demo scenario':'دۆخی پیشاندان',
+   'Main':'سەرەکی','Footer':'پایپەڕ'
+ });
+ const select=document.getElementById('site-language'),root=document.documentElement;
+ const nodes=new WeakMap(),attrs=new WeakMap();
+ const example=document.querySelector('.bub:not(.me)'),exampleMarkup=example.innerHTML;
+ const exampleText=example.textContent.trim().replace(/\s+/g,' ');
+ let language='en',observer;
+ function translate(value){
+   const key=value.trim().replace(/\s+/g,' ');
+   if(!Object.prototype.hasOwnProperty.call(translations,key))return value;
+   const leading=value.match(/^\s*/)[0],trailing=value.match(/\s*$/)[0];
+   return leading+translations[key]+trailing;
+ }
+ function scan(){
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   let node;
+   while(node=walker.nextNode()){
+     if(node.parentElement.closest('script,style,svg,select,textarea,canvas'))continue;
+     const current=node.data;
+     let rec=nodes.get(node);
+     if(!rec||current!==rec.last){rec={english:current,last:current};nodes.set(node,rec);}
+     const next=language==='ckb'?translate(rec.english):rec.english;
+     if(current!==next)node.data=next;
+     rec.last=next;
+   }
+   document.querySelectorAll('[aria-label]').forEach(el=>{
+     if(el===select||el.closest('svg'))return;
+     const current=el.getAttribute('aria-label');
+     let rec=attrs.get(el);
+     if(!rec||current!==rec.last){rec={english:current,last:current};attrs.set(el,rec);}
+     const next=language==='ckb'?translate(rec.english):rec.english;
+     if(current!==next)el.setAttribute('aria-label',next);
+     rec.last=next;
+   });
+ }
+ function watch(){observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label']});}
+ function setLanguage(value){
+   language=value==='ckb'?'ckb':'en';
+   observer.disconnect();
+   root.lang=language;root.dir=language==='ckb'?'rtl':'ltr';select.value=language;
+   example.innerHTML=language==='ckb'&&translations[exampleText]?translations[exampleText]:exampleMarkup;
+   scan();watch();
+   try{localStorage.setItem('cardio-site-language',language);}catch(e){}
+ }
+ observer=new MutationObserver(()=>{observer.disconnect();scan();watch();});
+ select.addEventListener('change',()=>setLanguage(select.value));
+ let saved='en';try{saved=localStorage.getItem('cardio-site-language')||'en';}catch(e){}
+ setLanguage(saved);
+})();
+</script>
+</body></html>
+
+
+
